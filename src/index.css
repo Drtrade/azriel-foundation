@@ -1,0 +1,143 @@
+/**
+ * index.css
+ *
+ * Global stylesheet for Azriel Lifecare Foundation.
+ * Imports Tailwind base/components/utilities and defines
+ * global custom properties and base element styles.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    @apply bg-white text-forest-900 antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  /* Ensure touch targets are at least 44px for accessibility */
+  button, a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  nav a, footer a {
+    min-height: unset;
+    display: inline;
+  }
+
+  /* Focus visible ring for keyboard navigation (WCAG AA) */
+  :focus-visible {
+    outline: 2px solid #d4a017;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* ── Gold accent divider ─────────────────────────── */
+  .gold-bar {
+    @apply w-12 h-0.5 bg-gold-400;
+  }
+
+  /* ── Primary CTA button ──────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-gold-400 text-forest-900 font-body font-semibold
+           tracking-wide text-sm px-7 py-3.5
+           rounded-sm transition-all duration-200
+           hover:bg-gold-500 hover:-translate-y-0.5
+           focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2
+           active:translate-y-0;
+    min-height: 44px;
+  }
+
+  /* ── Outline button (dark bg) ────────────────────── */
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center gap-2
+           border border-gold-400 text-gold-400 font-body font-medium
+           tracking-wide text-sm px-7 py-3.5
+           rounded-sm transition-all duration-200
+           hover:bg-gold-400 hover:text-forest-900
+           active:scale-95;
+    min-height: 44px;
+  }
+
+  /* ── Outline button (light bg) ───────────────────── */
+  .btn-outline-forest {
+    @apply inline-flex items-center justify-center gap-2
+           border border-forest-700 text-forest-700 font-body font-medium
+           tracking-wide text-sm px-7 py-3.5
+           rounded-sm transition-all duration-200
+           hover:bg-forest-700 hover:text-white
+           active:scale-95;
+    min-height: 44px;
+  }
+
+  /* ── Section wrapper ─────────────────────────────── */
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+
+  /* ── Container width ─────────────────────────────── */
+  .container-site {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ── Section label (overline text) ──────────────── */
+  .section-label {
+    @apply font-body text-xs font-semibold tracking-[0.2em] uppercase text-gold-500;
+  }
+
+  /* ── Section heading ─────────────────────────────── */
+  .section-heading {
+    @apply font-display font-medium text-3xl sm:text-4xl lg:text-5xl leading-tight text-forest-900;
+  }
+
+  /* ── Section heading (light / reversed) ─────────── */
+  .section-heading-light {
+    @apply font-display font-medium text-3xl sm:text-4xl lg:text-5xl leading-tight text-white;
+  }
+
+  /* ── Card base ───────────────────────────────────── */
+  .card-base {
+    @apply bg-white border border-stone-200 rounded-sm
+           transition-all duration-300
+           hover:border-forest-300 hover:shadow-lg hover:-translate-y-1;
+  }
+
+  /* ── Page hero (inner pages) ──────────────────────── */
+  .page-hero-bg {
+    background: linear-gradient(135deg, #071e07 0%, #1c5a1c 60%, #0d310d 100%);
+  }
+
+  /* ── Blockquote pullout ──────────────────────────── */
+  .pullquote {
+    @apply border-l-4 border-gold-400 pl-6 py-1;
+  }
+}
+
+@layer utilities {
+  /* Gradient text utility */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #e8bb45 0%, #d4a017 50%, #8a620c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Subtle text rendering */
+  .text-balance {
+    text-wrap: balance;
+  }
+}
